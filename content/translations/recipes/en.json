@@ -1,0 +1,58 @@
+{
+  "pasta_bolognese": {
+    "name": "Pasta Bolognese",
+    "description": "Classic pasta with rich meat sauce"
+  },
+  "roast_chicken": {
+    "name": "Roast Chicken",
+    "description": "Sunday roast with potatoes and veg"
+  },
+  "stir_fry_veg": {
+    "name": "Vegetable Stir Fry",
+    "description": "Quick wok dish with rice"
+  },
+  "lentil_soup": {
+    "name": "Lentil Soup",
+    "description": "Hearty red lentil soup with cumin"
+  },
+  "baked_fish_chips": {
+    "name": "Baked Fish & Chips",
+    "description": "Oven-baked white fish with chunky chips"
+  },
+  "chilli_con_carne": {
+    "name": "Chilli con Carne",
+    "description": "Beef and kidney bean chilli with rice"
+  },
+  "frittata_salad": {
+    "name": "Frittata & Salad",
+    "description": "Oven-baked egg frittata with green salad"
+  },
+  "chickpea_curry": {
+    "name": "Chickpea Curry",
+    "description": "Creamy coconut curry with spinach"
+  },
+  "pasta_pesto": {
+    "name": "Pasta Pesto & Roast Veg",
+    "description": "Quick pasta tossed with pesto and roasted courgette"
+  },
+  "homemade_burgers": {
+    "name": "Homemade Burgers",
+    "description": "Beef burgers with chips"
+  },
+  "shakshuka": {
+    "name": "Shakshuka",
+    "description": "Eggs poached in spiced tomato sauce"
+  },
+  "roast_veg_traybake": {
+    "name": "Roast Veg Traybake",
+    "description": "Oven-roasted root veg with feta and couscous"
+  },
+  "sausage_casserole": {
+    "name": "Sausage Casserole",
+    "description": "Slow-cooked sausages in tomato sauce"
+  },
+  "salmon_noodles": {
+    "name": "Salmon & Noodles",
+    "description": "Pan-seared salmon with Asian noodles"
+  }
+}

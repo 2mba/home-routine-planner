@@ -1,0 +1,12 @@
+{
+  "region": "us",
+  "currency": "USD",
+  "stores": ["Walmart", "Kroger", "Trader Joe's", "Whole Foods"],
+  "packaging": {
+    "milk":  "1 gallon",
+    "eggs":  "12 pack",
+    "bread": "20oz loaf",
+    "pasta": "16oz box"
+  },
+  "recipe_availability": ["global", "us"]
+}

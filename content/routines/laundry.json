@@ -1,0 +1,23 @@
+{
+  "weekday_loads": {
+    "standard": [
+      { "day": "Tuesday",  "type": "weekday_load", "tasks": ["wash_lights_colours", "move_to_dryer_after_work"] },
+      { "day": "Thursday", "type": "weekday_load", "tasks": ["wash_darks", "move_to_dryer_after_work"] }
+    ],
+    "large_extra": {
+      "day": "Wednesday",
+      "type": "weekday_load",
+      "tasks": ["extra_midweek_wash", "move_to_dryer_evening"]
+    }
+  },
+  "major_cycle": {
+    "day": "Saturday",
+    "type": "major_cycle",
+    "base_tasks": ["wash_all_bedding", "wash_towels", "fold_weekday_loads"],
+    "with_children_task": "children_clothes_extra",
+    "folding_task": "folding_session_time",
+    "thorough_task": "iron_clothes_week"
+  },
+  "no_machine_note": "laundromat_saturday",
+  "large_household_threshold": 4
+}

@@ -1,0 +1,12 @@
+{
+  "region": "fi",
+  "currency": "EUR",
+  "stores": ["Lidl", "Prisma", "K-Market", "S-Market", "Alepa"],
+  "packaging": {
+    "milk":  "1L",
+    "eggs":  "10 pack",
+    "bread": "500g loaf",
+    "pasta": "500g pack"
+  },
+  "recipe_availability": ["global", "fi"]
+}

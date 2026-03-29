@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Set your household up once, print your week, and follow it. No daily decisions needed.">
+  <title>Home Routine Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Loading overlay -->
+  <div id="loading-overlay" class="loading-overlay">
+    <div class="loading-spinner"></div>
+  </div>
+
+  <!-- ============================================================
+       SCREEN UI — hidden during print
+  ============================================================ -->
+  <div id="app">
+
+    <!-- Site-wide navigation (2 items; admin is hash-only) -->
+    <nav class="site-nav" id="site-nav">
+      <button class="nav-btn active" data-nav="home">Planner</button>
+      <button class="nav-btn" data-nav="bank">Recipe Bank</button>
+      <button class="nav-btn" data-nav="pantry">Pantry</button>
+      <div class="nav-spacer"></div>
+      <select id="lang-select" class="lang-select" aria-label="Language">
+        <option value="en">EN</option>
+        <option value="ru">RU</option>
+      </select>
+    </nav>
+
+    <!-- ── SCREEN: Setup ── -->
+    <section id="screen-setup" class="screen">
+      <div class="screen-inner">
+        <header class="app-header">
+          <div class="app-logo">&#127968;</div>
+          <h1 class="app-title" id="app-title-el">Home Routine Planner</h1>
+          <p class="app-tagline" id="app-tagline-el">Set it once. Print your week. Follow it.</p>
+        </header>
+
+        <form id="setup-form" class="setup-form" novalidate>
+
+          <fieldset class="form-group" data-key="household">
+            <legend data-ui="setup.section.household">Your Household</legend>
+            <div class="field-row">
+              <label for="adults">Adults</label>
+              <select id="adults" name="adults" required>
+                <option value="1">1 adult</option>
+                <option value="2" selected>2 adults</option>
+                <option value="3">3 adults</option>
+                <option value="4">4 adults</option>
+                <option value="5">5 adults</option>
+                <option value="6">6 adults</option>
+              </select>
+            </div>
+            <div class="field-row">
+              <label for="children">Children</label>
+              <select id="children" name="children" required>
+                <option value="0" selected>No children</option>
+                <option value="1">1 child</option>
+                <option value="2">2 children</option>
+                <option value="3">3 children</option>
+                <option value="4">4 children</option>
+                <option value="5">5+ children</option>
+              </select>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-group" data-key="work">
+            <legend data-ui="setup.section.work">Work Style</legend>
+            <div class="radio-group">
+              <label class="radio-option">
+                <input type="radio" name="workStyle" value="both-full" checked>
+                <span class="radio-label">
+                  <strong>Both work full-time</strong>
+                  <span class="radio-desc">Weekdays are busy, weekends are for catching up</span>
+                </span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="workStyle" value="one-works">
+                <span class="radio-label">
+                  <strong>One person stays home</strong>
+                  <span class="radio-desc">More flexibility during weekdays</span>
+                </span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="workStyle" value="both-home">
+                <span class="radio-label">
+                  <strong>Both work from home</strong>
+                  <span class="radio-desc">Home all day — prefer to spread tasks out</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-group" data-key="cooking">
+            <legend data-ui="setup.section.cooking">Cooking</legend>
+            <div class="field-row">
+              <label for="cookingFrequency">Cook dinner</label>
+              <select id="cookingFrequency" name="cookingFrequency" required>
+                <option value="2">2 nights / week</option>
+                <option value="3">3 nights / week</option>
+                <option value="4" selected>4 nights / week</option>
+                <option value="5">5 nights / week</option>
+              </select>
+            </div>
+            <div class="field-row">
+              <label for="hasDishwasher">Dishwasher</label>
+              <select id="hasDishwasher" name="hasDishwasher" required>
+                <option value="yes" selected>Yes, we have one</option>
+                <option value="no">No, washing by hand</option>
+              </select>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-group" data-key="cleaning">
+            <legend data-ui="setup.section.cleaning">Cleaning</legend>
+            <div class="radio-group">
+              <label class="radio-option">
+                <input type="radio" name="cleaningPreference" value="light">
+                <span class="radio-label">
+                  <strong>Light</strong>
+                  <span class="radio-desc">Basics only — surfaces and floors when needed</span>
+                </span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="cleaningPreference" value="medium" checked>
+                <span class="radio-label">
+                  <strong>Medium</strong>
+                  <span class="radio-desc">Regular upkeep — clean but realistic</span>
+                </span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="cleaningPreference" value="thorough">
+                <span class="radio-label">
+                  <strong>Thorough</strong>
+                  <span class="radio-desc">Full clean — everything stays on top</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-group" data-key="laundry">
+            <legend data-ui="setup.section.laundry">Laundry</legend>
+            <div class="field-row">
+              <label for="hasWashingMachine">Washing machine</label>
+              <select id="hasWashingMachine" name="hasWashingMachine" required>
+                <option value="yes" selected>Yes, at home</option>
+                <option value="no">No, use laundromat</option>
+              </select>
+            </div>
+          </fieldset>
+
+          <div class="form-submit">
+            <button type="submit" class="btn btn-primary btn-large">Generate My Week</button>
+          </div>
+
+        </form>
+      </div>
+    </section>
+
+    <!-- ── SCREEN: Weekly View ── -->
+    <section id="screen-weekly" class="screen" hidden>
+      <div class="screen-inner screen-inner--wide">
+
+        <header class="app-header app-header--nav">
+          <div class="header-left">
+            <span class="app-logo-small">&#127968;</span>
+            <h1 class="app-title-small">Home Routine Planner</h1>
+          </div>
+          <div class="header-actions">
+            <button id="btn-edit-setup" class="btn btn-ghost">Edit Setup</button>
+            <button id="btn-regenerate" class="btn btn-secondary">Regenerate</button>
+            <button id="btn-print" class="btn btn-primary">Print Week</button>
+          </div>
+        </header>
+
+        <div class="week-meta">
+          <p id="week-generated-label" class="week-label"></p>
+        </div>
+
+        <div id="weekly-grid" class="weekly-grid" role="list" aria-label="Weekly schedule"></div>
+
+        <section class="plan-section" id="shopping-section">
+          <h2 class="section-title">Shopping List</h2>
+          <div class="shopping-columns">
+            <div class="shopping-trip">
+              <h3 class="trip-title">Main Trip <span class="trip-day" id="shopping-main-day"></span></h3>
+              <ul id="shopping-main-list" class="checklist"></ul>
+            </div>
+            <div class="shopping-trip">
+              <h3 class="trip-title">Refill Trip <span class="trip-day" id="shopping-refill-day"></span></h3>
+              <ul id="shopping-refill-list" class="checklist"></ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="plan-section" id="chores-section">
+          <h2 class="section-title">Cleaning &amp; Laundry</h2>
+          <div class="chores-grid">
+            <div id="cleaning-section"></div>
+            <div id="laundry-section"></div>
+          </div>
+        </section>
+
+      </div>
+    </section>
+
+    <!-- ── SCREEN: Recipe Bank ── -->
+    <section id="screen-bank" class="screen" hidden>
+      <div class="screen-inner screen-inner--wide">
+
+        <div class="bank-header">
+          <h1 class="section-title" style="margin-bottom:0">Recipe Bank</h1>
+          <div class="bank-filters" id="bank-filters">
+            <button class="filter-chip active" data-filter="all">All</button>
+            <button class="filter-chip" data-filter="quick">Quick</button>
+            <button class="filter-chip" data-filter="batch">Batch</button>
+            <button class="filter-chip" data-filter="weekend">Weekend</button>
+            <button class="filter-chip" data-filter="leftover_friendly">Leftovers</button>
+          </div>
+        </div>
+
+        <div id="bank-grid" class="bank-grid"></div>
+
+      </div>
+    </section>
+
+    <!-- ── SCREEN: Pantry Staples ── -->
+    <section id="screen-pantry" class="screen" hidden>
+      <div class="screen-inner screen-inner--wide">
+        <h1 class="section-title" id="pantry-screen-title">Pantry Staples</h1>
+        <p class="section-note" id="pantry-screen-note">Keep these stocked at home — they don't go on the weekly shopping list.</p>
+        <div id="pantry-ref-grid" class="pantry-ref-grid"></div>
+      </div>
+    </section>
+
+    <!-- ── SCREEN: Admin (hash-only access: index.html#admin) ── -->
+    <section id="screen-admin" class="screen" hidden>
+      <div class="screen-inner">
+
+        <header class="app-header" style="text-align:left; margin-bottom: var(--space-lg);">
+          <h1 class="app-title" style="font-size:1.4rem;">Recipe Bank — Admin</h1>
+          <p class="app-tagline">Add recipes and export JSON files for the content/ folder.</p>
+        </header>
+
+        <!-- Add Recipe -->
+        <div class="admin-section">
+          <h2>Add Recipe</h2>
+          <form id="admin-recipe-form" novalidate>
+
+            <div class="admin-field-row">
+              <label for="admin-name-en">Name (EN)</label>
+              <input type="text" id="admin-name-en" required placeholder="e.g. Tomato Soup">
+            </div>
+            <div class="admin-field-row">
+              <label for="admin-name-ru">Name (RU) <span class="optional">optional</span></label>
+              <input type="text" id="admin-name-ru" placeholder="e.g. Томатный суп">
+            </div>
+            <div class="admin-field-row">
+              <label for="admin-desc-en">Description (EN)</label>
+              <input type="text" id="admin-desc-en" placeholder="Short description">
+            </div>
+            <div class="admin-field-row">
+              <label for="admin-desc-ru">Description (RU) <span class="optional">optional</span></label>
+              <input type="text" id="admin-desc-ru" placeholder="Краткое описание">
+            </div>
+            <div class="admin-field-row">
+              <label for="admin-time">Time (minutes)</label>
+              <input type="number" id="admin-time" min="5" max="300" placeholder="30">
+            </div>
+            <div class="admin-field-row">
+              <label for="admin-difficulty">Difficulty</label>
+              <select id="admin-difficulty">
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+            <div class="admin-field-row admin-field-row--top">
+              <label>Tags</label>
+              <div class="admin-checkboxes">
+                <label class="admin-check"><input type="checkbox" name="tags" value="quick"> Quick</label>
+                <label class="admin-check"><input type="checkbox" name="tags" value="batch"> Batch</label>
+                <label class="admin-check"><input type="checkbox" name="tags" value="weekend"> Weekend</label>
+                <label class="admin-check"><input type="checkbox" name="tags" value="leftover_friendly"> Leftover-friendly</label>
+              </div>
+            </div>
+            <div class="admin-field-row admin-field-row--top">
+              <label>Regions</label>
+              <div class="admin-checkboxes">
+                <label class="admin-check"><input type="checkbox" name="regions" value="global" checked> Global</label>
+                <label class="admin-check"><input type="checkbox" name="regions" value="fi"> Finland</label>
+                <label class="admin-check"><input type="checkbox" name="regions" value="us"> US</label>
+              </div>
+            </div>
+
+            <div class="admin-ingredients-section">
+              <span class="admin-label">Ingredients</span>
+              <div class="ingredient-row-header">
+                <span>Item key</span><span>Qty</span><span>Unit</span><span></span>
+              </div>
+              <div id="admin-ingredients-list"></div>
+              <button type="button" id="btn-add-ingredient" class="btn btn-secondary btn-sm">+ Add ingredient</button>
+            </div>
+
+            <datalist id="pantry-items-datalist"></datalist>
+
+            <div class="form-submit" style="margin-top: var(--space-md);">
+              <button type="submit" class="btn btn-primary">Save Recipe</button>
+            </div>
+
+          </form>
+        </div>
+
+        <!-- Export -->
+        <div class="admin-section">
+          <h2>Export Bank Data</h2>
+          <p class="admin-desc">Downloads merged JSON (base content + custom recipes). Place files in <code>content/recipes/</code> and <code>content/translations/recipes/</code> to make changes permanent.</p>
+          <div class="export-buttons">
+            <button class="btn btn-secondary" id="btn-export-base">↓ recipes/base.json</button>
+            <button class="btn btn-secondary" id="btn-export-en">↓ translations/recipes/en.json</button>
+            <button class="btn btn-secondary" id="btn-export-ru">↓ translations/recipes/ru.json</button>
+          </div>
+        </div>
+
+        <!-- Custom recipes list -->
+        <div class="admin-section" id="admin-custom-section" hidden>
+          <h2>Custom Recipes</h2>
+          <div id="admin-custom-list" class="admin-custom-list"></div>
+        </div>
+
+      </div>
+    </section>
+
+  </div><!-- /#app -->
+
+  <!-- ============================================================
+       PRINT LAYER — only visible during @media print
+  ============================================================ -->
+  <div id="print-root" aria-hidden="true">
+    <div class="print-page" id="print-page-1"></div>
+    <div class="print-page" id="print-page-2"></div>
+    <div class="print-page" id="print-page-3"></div>
+    <div class="print-page" id="print-page-4"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

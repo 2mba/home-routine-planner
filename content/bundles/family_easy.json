@@ -1,0 +1,10 @@
+{
+  "id": "family_easy_week",
+  "recipes": ["pasta_bolognese", "roast_chicken", "chickpea_curry", "sausage_casserole"],
+  "pantry_boost": ["frozen_peas", "tinned_tomatoes", "pasta", "rice"],
+  "tags": ["family", "easy", "batch"],
+  "profile_defaults": {
+    "cookingFrequency": 4,
+    "cleaningPreference": "medium"
+  }
+}

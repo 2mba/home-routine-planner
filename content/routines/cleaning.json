@@ -1,0 +1,20 @@
+{
+  "daily": {
+    "light":    ["wipe_counters", "tidy_main_spaces"],
+    "medium":   ["wipe_counters", "quick_sweep", "tidy_spaces", "empty_sink"],
+    "thorough": ["wipe_counters", "sweep_vacuum", "tidy_all_spaces", "empty_sink_stovetop", "bathroom_wipe"]
+  },
+  "deep": {
+    "light":    ["vacuum_living_room", "clean_toilet_sink", "change_bed_linens"],
+    "medium":   ["vacuum_all_rooms", "mop_hard_floors", "clean_full_bathroom", "change_bed_linens", "wipe_appliances"],
+    "thorough": ["vacuum_all_rooms_edges", "mop_all_floors", "scrub_bathrooms", "change_all_linens", "clean_oven_exterior", "wipe_all_appliances", "dust_surfaces", "clean_mirrors"]
+  },
+  "deep_clean_day": {
+    "both_full": "Saturday",
+    "one_works": "Friday",
+    "both_home": "Thursday"
+  },
+  "dishwasher_note":    "run_dishwasher_loop",
+  "no_dishwasher_note": "wash_up_by_hand",
+  "large_household_extras": ["wipe_switches_handles", "clean_kids_bathroom"]
+}

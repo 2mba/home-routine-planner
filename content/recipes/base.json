@@ -1,0 +1,226 @@
+{
+  "pasta_bolognese": {
+    "id": "pasta_bolognese",
+    "ingredients": [
+      { "item": "minced_beef", "qty": 400, "unit": "g" },
+      { "item": "pasta", "qty": 400, "unit": "g" },
+      { "item": "tinned_tomatoes", "qty": 2, "unit": "can" },
+      { "item": "onion", "qty": 2, "unit": "count" },
+      { "item": "garlic", "qty": 4, "unit": "clove" },
+      { "item": "tomato_puree", "qty": 1, "unit": "tube" }
+    ],
+    "tags": ["batch", "leftover_friendly"],
+    "time": 45,
+    "difficulty": "low",
+    "regions": ["global"]
+  },
+  "roast_chicken": {
+    "id": "roast_chicken",
+    "ingredients": [
+      { "item": "whole_chicken", "qty": 1, "unit": "count" },
+      { "item": "potatoes", "qty": 800, "unit": "g" },
+      { "item": "carrots", "qty": 4, "unit": "count" },
+      { "item": "onion", "qty": 2, "unit": "count" },
+      { "item": "olive_oil", "qty": 2, "unit": "tbsp" },
+      { "item": "fresh_herbs", "qty": 1, "unit": "bunch" }
+    ],
+    "tags": ["batch", "leftover_friendly", "weekend"],
+    "time": 90,
+    "difficulty": "low",
+    "regions": ["global"]
+  },
+  "stir_fry_veg": {
+    "id": "stir_fry_veg",
+    "ingredients": [
+      { "item": "mixed_stir_fry_veg", "qty": 500, "unit": "g" },
+      { "item": "rice", "qty": 300, "unit": "g" },
+      { "item": "soy_sauce", "qty": 3, "unit": "tbsp" },
+      { "item": "garlic", "qty": 3, "unit": "clove" },
+      { "item": "ginger", "qty": 1, "unit": "thumb" },
+      { "item": "sesame_oil", "qty": 1, "unit": "tbsp" }
+    ],
+    "tags": ["quick"],
+    "time": 20,
+    "difficulty": "low",
+    "regions": ["global"]
+  },
+  "lentil_soup": {
+    "id": "lentil_soup",
+    "ingredients": [
+      { "item": "red_lentils", "qty": 400, "unit": "g" },
+      { "item": "onion", "qty": 2, "unit": "count" },
+      { "item": "carrots", "qty": 3, "unit": "count" },
+      { "item": "celery", "qty": 3, "unit": "stalk" },
+      { "item": "garlic", "qty": 4, "unit": "clove" },
+      { "item": "veg_stock_cubes", "qty": 2, "unit": "count" },
+      { "item": "tinned_tomatoes", "qty": 1, "unit": "can" },
+      { "item": "spice_cumin", "qty": null, "unit": "to_taste" },
+      { "item": "spice_paprika", "qty": null, "unit": "to_taste" }
+    ],
+    "tags": ["batch", "leftover_friendly"],
+    "time": 40,
+    "difficulty": "low",
+    "regions": ["global"]
+  },
+  "baked_fish_chips": {
+    "id": "baked_fish_chips",
+    "ingredients": [
+      { "item": "white_fish", "qty": 500, "unit": "g" },
+      { "item": "potatoes", "qty": 700, "unit": "g" },
+      { "item": "lemon", "qty": 1, "unit": "count" },
+      { "item": "olive_oil", "qty": 3, "unit": "tbsp" },
+      { "item": "frozen_peas", "qty": 300, "unit": "g" }
+    ],
+    "tags": ["quick"],
+    "time": 35,
+    "difficulty": "low",
+    "regions": ["global"]
+  },
+  "chilli_con_carne": {
+    "id": "chilli_con_carne",
+    "ingredients": [
+      { "item": "minced_beef", "qty": 500, "unit": "g" },
+      { "item": "kidney_beans", "qty": 2, "unit": "can" },
+      { "item": "tinned_tomatoes", "qty": 2, "unit": "can" },
+      { "item": "onion", "qty": 2, "unit": "count" },
+      { "item": "peppers", "qty": 2, "unit": "count" },
+      { "item": "garlic", "qty": 4, "unit": "clove" },
+      { "item": "spice_chilli", "qty": null, "unit": "to_taste" },
+      { "item": "spice_cumin", "qty": null, "unit": "to_taste" },
+      { "item": "rice", "qty": 300, "unit": "g" }
+    ],
+    "tags": ["batch", "leftover_friendly"],
+    "time": 50,
+    "difficulty": "low",
+    "regions": ["global"]
+  },
+  "frittata_salad": {
+    "id": "frittata_salad",
+    "ingredients": [
+      { "item": "eggs", "qty": 6, "unit": "count" },
+      { "item": "cherry_tomatoes", "qty": 200, "unit": "g" },
+      { "item": "mixed_leaves", "qty": 100, "unit": "g" },
+      { "item": "feta", "qty": 100, "unit": "g" },
+      { "item": "spring_onion", "qty": 3, "unit": "count" }
+    ],
+    "tags": ["quick"],
+    "time": 20,
+    "difficulty": "low",
+    "regions": ["global"]
+  },
+  "chickpea_curry": {
+    "id": "chickpea_curry",
+    "ingredients": [
+      { "item": "chickpeas", "qty": 2, "unit": "can" },
+      { "item": "tinned_tomatoes", "qty": 1, "unit": "can" },
+      { "item": "coconut_milk", "qty": 1, "unit": "can" },
+      { "item": "onion", "qty": 2, "unit": "count" },
+      { "item": "garlic", "qty": 4, "unit": "clove" },
+      { "item": "ginger", "qty": 1, "unit": "thumb" },
+      { "item": "spinach", "qty": 150, "unit": "g" },
+      { "item": "spice_curry", "qty": null, "unit": "to_taste" },
+      { "item": "spice_garam_masala", "qty": null, "unit": "to_taste" },
+      { "item": "rice", "qty": 300, "unit": "g" }
+    ],
+    "tags": ["batch", "leftover_friendly"],
+    "time": 35,
+    "difficulty": "low",
+    "regions": ["global"]
+  },
+  "pasta_pesto": {
+    "id": "pasta_pesto",
+    "ingredients": [
+      { "item": "pasta", "qty": 400, "unit": "g" },
+      { "item": "green_pesto", "qty": 1, "unit": "jar" },
+      { "item": "courgette", "qty": 2, "unit": "count" },
+      { "item": "cherry_tomatoes", "qty": 300, "unit": "g" },
+      { "item": "parmesan", "qty": 50, "unit": "g" }
+    ],
+    "tags": ["quick"],
+    "time": 20,
+    "difficulty": "low",
+    "regions": ["global"]
+  },
+  "homemade_burgers": {
+    "id": "homemade_burgers",
+    "ingredients": [
+      { "item": "minced_beef", "qty": 500, "unit": "g" },
+      { "item": "burger_buns", "qty": 4, "unit": "count" },
+      { "item": "salad_items", "qty": 1, "unit": "pack" },
+      { "item": "cheese_slices", "qty": 4, "unit": "count" },
+      { "item": "potatoes", "qty": 600, "unit": "g" }
+    ],
+    "tags": ["quick", "weekend"],
+    "time": 30,
+    "difficulty": "low",
+    "regions": ["global"]
+  },
+  "shakshuka": {
+    "id": "shakshuka",
+    "ingredients": [
+      { "item": "eggs", "qty": 6, "unit": "count" },
+      { "item": "tinned_tomatoes", "qty": 2, "unit": "can" },
+      { "item": "peppers", "qty": 2, "unit": "count" },
+      { "item": "onion", "qty": 1, "unit": "count" },
+      { "item": "garlic", "qty": 3, "unit": "clove" },
+      { "item": "spice_cumin", "qty": null, "unit": "to_taste" },
+      { "item": "spice_paprika", "qty": null, "unit": "to_taste" },
+      { "item": "spice_chilli", "qty": null, "unit": "to_taste" },
+      { "item": "crusty_bread", "qty": 1, "unit": "loaf" }
+    ],
+    "tags": ["quick"],
+    "time": 25,
+    "difficulty": "low",
+    "regions": ["global"]
+  },
+  "roast_veg_traybake": {
+    "id": "roast_veg_traybake",
+    "ingredients": [
+      { "item": "mixed_root_veg", "qty": 1000, "unit": "g" },
+      { "item": "cherry_tomatoes", "qty": 250, "unit": "g" },
+      { "item": "olive_oil", "qty": 4, "unit": "tbsp" },
+      { "item": "feta", "qty": 200, "unit": "g" },
+      { "item": "lemon", "qty": 1, "unit": "count" },
+      { "item": "spice_mixed_herbs", "qty": null, "unit": "to_taste" },
+      { "item": "couscous", "qty": 300, "unit": "g" }
+    ],
+    "tags": ["batch", "leftover_friendly", "weekend"],
+    "time": 45,
+    "difficulty": "low",
+    "regions": ["global"]
+  },
+  "sausage_casserole": {
+    "id": "sausage_casserole",
+    "ingredients": [
+      { "item": "pork_sausages", "qty": 8, "unit": "count" },
+      { "item": "tinned_tomatoes", "qty": 2, "unit": "can" },
+      { "item": "butter_beans", "qty": 1, "unit": "can" },
+      { "item": "onion", "qty": 2, "unit": "count" },
+      { "item": "peppers", "qty": 2, "unit": "count" },
+      { "item": "garlic", "qty": 3, "unit": "clove" },
+      { "item": "spice_smoked_paprika", "qty": null, "unit": "to_taste" },
+      { "item": "spice_thyme", "qty": null, "unit": "to_taste" },
+      { "item": "crusty_bread", "qty": 1, "unit": "loaf" }
+    ],
+    "tags": ["batch", "leftover_friendly"],
+    "time": 55,
+    "difficulty": "low",
+    "regions": ["global"]
+  },
+  "salmon_noodles": {
+    "id": "salmon_noodles",
+    "ingredients": [
+      { "item": "salmon_fillets", "qty": 500, "unit": "g" },
+      { "item": "egg_noodles", "qty": 300, "unit": "g" },
+      { "item": "asian_greens", "qty": 300, "unit": "g" },
+      { "item": "soy_sauce", "qty": 3, "unit": "tbsp" },
+      { "item": "ginger", "qty": 1, "unit": "thumb" },
+      { "item": "sesame_oil", "qty": 1, "unit": "tbsp" },
+      { "item": "garlic", "qty": 2, "unit": "clove" }
+    ],
+    "tags": ["quick"],
+    "time": 20,
+    "difficulty": "low",
+    "regions": ["global"]
+  }
+}
